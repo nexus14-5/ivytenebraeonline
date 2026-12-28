@@ -1,258 +1,59 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ivy Tenebrae - Creator</title>
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/jpeg" href="/favicon.jpg">
-    <link rel="apple-touch-icon" href="/favicon.jpg">
-    
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Creator and content maker. Explore cosplay, photos, videos and premium content. Interactive 3D experience and gallery.">
-    <meta name="keywords" content="creator, content, cosplay, photos, videos, interactive, 3D">
-    <meta name="author" content="Ivy Tenebrae">
-    
-    <!-- Open Graph Meta Tags (Facebook, etc.) -->
-    <meta property="og:title" content="Ivy Tenebrae - Creator">
-    <meta property="og:description" content="Creator and content maker. Explore cosplay, photos, videos and premium content. Interactive 3D experience and gallery.">
-    <meta property="og:image" content="https://nexus14-5.github.io/ivytenebraeonline/images/picture.jpg">
-    <meta property="og:url" content="https://nexus14-5.github.io/ivytenebraeonline">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Ivy Tenebrae">
-    
-    <!-- Twitter Card Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Ivy Tenebrae - Creator">
-    <meta name="twitter:description" content="Creator and content maker. Explore cosplay, photos, videos and premium content. Interactive 3D experience and gallery.">
-    <meta name="twitter:image" content="https://nexus14-5.github.io/ivytenebraeonline/images/picture.jpg">
-    <meta name="twitter:creator" content="@ivytenebrae">
-    
-    <!-- Additional Meta Tags -->
-    <meta name="theme-color" content="#B91C1C">
-    <meta name="msapplication-TileColor" content="#B91C1C">
-    
-    <link rel="stylesheet" href="landing-styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;600;700&family=Bebas+Neue&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
-    <!-- Three.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/MTLLoader.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-</head>
-<body>
-    <div class="hero-section">
-        <div class="hero-image">
-            <img src="/images/picture.jpg" alt="Ivy Tenebrae" class="profile-hero">
-        </div>
-        <div class="hero-overlay">
-            <div class="hero-content">
-                <h1 class="creator-title">Ivy Tenebrae</h1>
-                <p class="creator-subtitle">I make content!</p>
-            </div>
-        </div>
-    </div>
-
-    <div class="main-content">
-        <div class="cta-section">
-            <button class="main-cta-button" onclick="window.location.href='https://beacons.ai/ivytenebrae'">
-                <i class="fas fa-heart"></i>
-                Explore My World
-                <span class="button-shine"></span>
-            </button>
-        </div>
-
-        <div class="scroll-indicator" onclick="smoothScroll()">
-            <i class="fas fa-chevron-down"></i>
-        </div>
-
-        <div class="model-section">
-            <div id="model-viewer" class="model-viewer">
-                <div class="model-loading">
-                    <i class="fas fa-spinner fa-spin"></i>
-                    <p>Loading 3D Model...</p>
-                </div>
-            </div>
-            <p class="model-caption">Click and drag to explore in 3D</p>
-        </div>
-
-        <div class="gallery-section">
-            <div class="gallery-grid">
-                <div class="gallery-item">
-                    <div class="polaroid-frame">
-                        <img src="/images/catwoman.jpg" alt="Cosplay Content">
-                        <div class="polaroid-caption">Cosplay</div>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <div class="polaroid-frame videos-frame">
-                        <img src="/images/cat.jpg" alt="Video Content">
-                        <div class="polaroid-caption">Videos</div>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <div class="polaroid-frame">
-                        <img src="/images/picture.jpg" alt="Photo Content">
-                        <div class="polaroid-caption">Photos</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="bottom-section">
-            <h2 class="bottom-title">Premium Content!</h2>
-            <p class="bottom-subtitle">Join thousands of fans worldwide</p>
-        </div>
-    </div>
-
-    <footer class="footer">
-        <p>&copy; Ivy Tenebrae 2025</p>
-    </footer>
-
-    <script>
-        // Smooth scroll function
-        function smoothScroll() {
-            const mainContent = document.querySelector('.main-content');
-            mainContent.scrollIntoView({ behavior: 'smooth' });
-        }
-
-        // Add some interactive effects
-        document.querySelector('.main-cta-button').addEventListener('mouseenter', function() {
-            this.style.transform = 'translateY(-2px)';
-        });
-        
-        document.querySelector('.main-cta-button').addEventListener('mouseleave', function() {
-            this.style.transform = 'translateY(0)';
-        });
-
-        // 3D Model Setup
-        let scene, camera, renderer, model, controls;
-
-        function init3DModel() {
-            // Create scene
-            scene = new THREE.Scene();
-            
-            // Create camera
-            camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
-            camera.position.set(0, 0, 5);
-            
-            // Create renderer
-            const container = document.getElementById('model-viewer');
-            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-            renderer.setSize(300, 300);
-            renderer.setClearColor(0x000000, 0);
-            renderer.shadowMap.enabled = true;
-            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-            container.appendChild(renderer.domElement);
-            
-            // Add lights
-            const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
-            scene.add(ambientLight);
-            
-            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.6);
-            directionalLight.position.set(5, 5, 5);
-            directionalLight.castShadow = true;
-            scene.add(directionalLight);
-            
-            // Add a second softer light for better skin rendering
-            const fillLight = new THREE.DirectionalLight(0xffffff, 0.3);
-            fillLight.position.set(-3, 2, -3);
-            scene.add(fillLight);
-            
-            // Add controls
-            controls = new THREE.OrbitControls(camera, renderer.domElement);
-            controls.enableDamping = true;
-            controls.dampingFactor = 0.05;
-            controls.enableZoom = true;
-            controls.autoRotate = true;
-            controls.autoRotateSpeed = 1;
-            
-            // Load model
-            loadModel();
-            
-            // Start animation loop
-            animate();
-        }
-
-        function loadModel() {
-            const mtlLoader = new THREE.MTLLoader();
-            mtlLoader.setPath('./models/');
-            
-            mtlLoader.load('ivymodelmaterial.mtl', function(materials) {
-                materials.preload();
-                
-                // Simple texture filtering improvements only
-                Object.keys(materials.materials).forEach(function(key) {
-                    const material = materials.materials[key];
-                    if (material.map) {
-                        // Only improve filtering, don't change mapping
-                        material.map.minFilter = THREE.LinearFilter;
-                        material.map.magFilter = THREE.LinearFilter;
-                    }
-                });
-                
-                const objLoader = new THREE.OBJLoader();
-                objLoader.setMaterials(materials);
-                objLoader.setPath('./models/');
-                
-                objLoader.load('ivymodel.obj', function(object) {
-                    // Scale and position the model
-                    object.scale.setScalar(3);
-                    object.position.set(0, 0, 0);
-                    
-                    // Enable shadows only - keep original smoothness
-                    object.traverse(function(child) {
-                        if (child.isMesh) {
-                            child.castShadow = true;
-                            child.receiveShadow = true;
-                        }
-                    });
-                    
-                    scene.add(object);
-                    model = object;
-                    
-                    // Hide loading indicator
-                    document.querySelector('.model-loading').style.display = 'none';
-                }, 
-                function(progress) {
-                    console.log('Loading progress:', (progress.loaded / progress.total * 100) + '%');
-                },
-                function(error) {
-                    console.error('Error loading model:', error);
-                    document.querySelector('.model-loading').innerHTML = '<p>Error loading model</p>';
-                });
-            },
-            function(progress) {
-                console.log('Material loading progress:', progress);
-            },
-            function(error) {
-                console.error('Error loading materials:', error);
-            });
-        }
-
-        function animate() {
-            requestAnimationFrame(animate);
-            controls.update();
-            renderer.render(scene, camera);
-        }
-
-        // Initialize 3D model when page loads
-        window.addEventListener('load', function() {
-            init3DModel();
-        });
-
-        // Handle window resize
-        window.addEventListener('resize', function() {
-            if (renderer && camera) {
-                const container = document.getElementById('model-viewer');
-                const size = Math.min(container.clientWidth, 300);
-                camera.aspect = 1;
-                camera.updateProjectionMatrix();
-                renderer.setSize(size, size);
-            }
-        });
-    </script>
-</body>
-</html> 
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ivy Tenebrae · Official links</title>
+<meta name="description" content="Explore Ivy Tenebrae’s cosplay, photography and social links.">
+<meta name="theme-color" content="#10090c">
+<meta property="og:image" content="https://ivytenebrae.online/images/picture.jpg">
+<link rel="icon" href="favicon.jpg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10090c;color:#fff6ee;font:16px Arial,sans-serif}
+main{position:relative;isolation:isolate;display:grid;place-items:center;min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 80% 30%,#4c121c,transparent 60%)}
+#portrait{position:absolute;z-index:-2;right:0;top:0;width:60%;height:100%;object-fit:cover;object-position:50% 12%}
+main:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#10090c 28%,transparent 76%),linear-gradient(0deg,#10090cac,transparent 36%)}
+section{width:min(46%,650px);margin-right:46%;text-align:center;padding:56px 0}
+.emblem{width:165px;color:#efb6ab}
+h1{margin:18px 0 12px;font:normal clamp(44px,7vw,103px)/1 Georgia,serif;letter-spacing:-.055em;text-wrap:balance}
+h1 i{font-weight:400}
+#tag{font-size:clamp(10px,1vw,13px);color:#f0c9c4;letter-spacing:.21em;text-transform:uppercase;line-height:1.6}
+a,button{color:inherit;font:inherit;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:12px;border:0;background:none;margin:auto}
+#primary{width:min(360px,93%);border-radius:50px;background:linear-gradient(110deg,#ffe2d7,#f6aea8);color:#270e15;font-weight:bold;min-height:62px;margin:36px auto 12px;box-shadow:0 8px 36px #d3445526;font-size:18px;padding:12px 22px;overflow-wrap:anywhere}
+#primary svg{width:23px;flex:none}
+#primary:hover{filter:brightness(1.09)}
+#play{padding:14px;font-size:15px;color:#ffe0d6}
+#play:hover{text-decoration:underline}
+#play svg{width:28px}
+small{color:#dac0bf;font-size:13px;display:block}
+dialog{padding:0;border:1px solid #72474e;border-radius:24px;background:#180f15;color:#ffe9df;width:min(440px,94vw);text-align:center;overflow:auto}
+dialog::backdrop{background:#090308dc}
+dialog button{padding:14px 20px}
+iframe{width:100%;height:min(480px,70svh);border:0;display:block}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+main{align-items:end;background:#10090c}
+#portrait{width:100%;height:65%;object-position:50% 9%}
+main:before{background:linear-gradient(0deg,#10090c 35%,#10090ce8 40%,transparent 68%)}
+section{margin:0;width:100%;padding:clamp(210px,42svh,600px) 14px max(28px,env(safe-area-inset-bottom))}
+h1{font-size:clamp(40px,12.5vw,82px);margin:10px auto 14px}
+#primary{margin-top:26px;min-height:58px}
+.emblem{width:134px}
+}
+</style></head>
+<body><main>
+<img id="portrait" src="images/picture.jpg" alt="Ivy Tenebrae">
+<section>
+<svg class="emblem" viewBox="0 0 200 36" fill="currentColor" aria-hidden="true"><path d="M0 18L74 17 74 19ZM200 18L126 17 126 19ZM80 14l3 4-3 4-3-4zm40 0 3 4-3 4-3-4zM100 1Q101 17 113 18Q101 19 100 35Q99 19 87 18Q99 17 100 1"/></svg>
+<h1>Ivy <i>Tenebrae</i></h1>
+<div id="tag">Cosplay · Photography · Horror</div>
+<a id="primary" href="https://beacons.ai/ivytenebrae"><span>View all my links</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
+<div id="extra"><button id="play" aria-haspopup="dialog"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 2 27 8v14L16 29 5 22V8zM5 8l11 6 11-6M16 14v15M3 14q-8 9 26 3l-4-3m4 3-3 4"/></svg>Play in 3D</button>
+<small>Drag to spin · Pinch to zoom</small></div>
+</section></main>
+<dialog aria-label="Interactive 3D viewer"><button id="closeView">Close ×</button><iframe title="Rotate Ivy’s 3D model"></iframe></dialog>
+<script>
+const modal=document.querySelector('dialog'),frame=document.querySelector('iframe');
+document.querySelector('#play').onclick=()=>{modal.showModal();frame.src='ivy-viewer.html'};
+document.querySelector('#closeView').onclick=()=>modal.close();
+modal.onclose=()=>{frame.removeAttribute('src');frame.removeAttribute('srcdoc')};
+</script></body></html>
